@@ -1,32 +1,30 @@
 /*********************************************** JAVA **************************************************/
 
-// Optimal Solution - Use a greedy approach to prioritize giving $10+$5 change for $20 bills to maintain optimal flexibility.
-/* "This is a greedy problem where we always try to give change in a way that preserves smaller denominations, especially $5 bills, since they are essential for future transactions." */
+// Optimal Solution - Solved Lemonade Change using a greedy approach, tracking $5 and $10 bill counts to provide change efficiently.
+/* "I maintain counts of $5 and $10 bills and use a greedy strategy to preserve smaller denominations. For a $20 payment, I prioritize using a $10 and a $5 to save smaller bills for future transactions." */
 
 class Solution {
     public boolean lemonadeChange(int[] bills) {
-        // Initialize variables to keep track of available change
         int five = 0, ten = 0;
-        // Iterate through each bill in the array
-        for(int i : bills) {
-            // Process each bill
-            if(i == 5) // If the bill is $5
-                five++; // Increment the count of $5 bills
-            else if(i == 10) { // If the bill is $10
-                five--; // Decrement the count of $5 bills
-                ten++; // Increment the count of $10 bills
+        for (int i : bills) {
+            if (i == 5) {
+                // Customer pays exactly $5. No change needed.
+                five++;
+            } else if (i == 10) {
+                // Customer pays $10. Return one $5 as change.
+                five--;
+                ten++;
+            } else if (ten > 0) {
+                // Customer pays $20. Prefer giving $10 + $5.
+                five--;
+                ten--;
+            } else {
+                // No $10 available, so give three $5 bills.
+                five -= 3;
             }
-            else if(ten > 0) { // If the bill is $20 and we have at least one $10 bill
-                five--; // Use one $10 bill
-                ten--; // Use one $5 bill
-            }
-            else // If the bill is $20 and we don't have a $10 bill
-                five -= 3; // Use three $5 bills
-            // Check if we have enough change
-            if(five < 0) // If we have negative $5 bills, return false
-                return false;
+            // If we don't have enough $5 bills, change cannot be given.
+            if (five < 0) return false;
         }
-        // If we processed all bills successfully, return true
         return true;
     }
 }
