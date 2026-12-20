@@ -1,18 +1,36 @@
 /*********************************************** JAVA **************************************************/
 
-// Optimal Solution - Finds bitwise AND of range [left, right] by repeatedly clearing rightmost set bit of right until it converges to the common bit prefix with left.
-/* "right & (right - 1) is the standard rightmost-bit-clear trick — -1 flips the trailing bits and AND clears the lowest set bit. This works because any differing bit between left and right will be 0 
-    in the AND of the entire range — the common prefix is all that survives. Always add parentheses around right - 1 — operator precedence is a common interview gotcha." */
+// Optimal Solution - Solve LeetCode 201 Bitwise AND of Numbers Range using bit manipulation
+/* "I use Brian Kernighan's bit manipulation technique. While the right boundary is greater than the left boundary, 
+    I remove the rightmost set bit from the right boundary using right & (right - 1). This eliminates bits that cannot be common across the entire range. 
+    Once the boundaries meet or cross, their bitwise AND answers." */
 
 class Solution {
     public int rangeBitwiseAnd(int left, int right) {
-        // keep clearing rightmost set bit of right until right <= left
-        while (left < right)
+        // Remove the rightmost set bit until left and right become equal
+        while (left < right) {
             right = right & (right - 1);
-        // common prefix bits of left and right
+        }
+        // Return the common bitwise AND
         return left & right;
     }
 }
+// Time Complexity :- O(1).
+// Space Complexity :- O(1).
 
-// Time Complexity :- O(log n).
+class Solution {
+    public int rangeBitwiseAnd(int left, int right) {
+        int shift = 0;
+        // Find the common binary prefix
+        while (left < right) {
+            left = left >> 1;
+            right = right >> 1;
+            shift++;
+        }
+        // Restore the common prefix to its original position
+        return left << shift;
+    }
+}
+
+// Time Complexity :- O(W).
 // Space Complexity :- O(1).
