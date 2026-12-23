@@ -1,20 +1,30 @@
 /*********************************************** JAVA **************************************************/
 
-// Optimal Solution - Returns the transpose of a matrix by mapping each element from position (i, j) to (j, i) in a new m×n grid.
-/* "Transpose is just index swapping — (i, j) becomes (j, i). The key thing to watch is the output dimensions flip from n×m to m×n, 
-    which matters for non-square matrices — a common edge case interviewers test." */
+// Optimal Solution - Transpose a matrix by swapping row and column indices using 2D array traversal.
+/* "I solve this using a matrix traversal approach. First, I calculate the original matrix dimensions and create a new matrix with swapped dimensions. 
+    Then I traverse the original matrix using nested loops and place each element at the corresponding reversed index in the result matrix, meaning res[j][i] = matrix[i][j]. 
+    Finally, I return the transposed matrix. This takes O(n × m) time and O(n × m) space for the output." */
 
 class Solution {
     public int[][] transpose(int[][] matrix) {
-        int n = matrix.length; // number of rows in original matrix
-        int m = matrix[0].length; // number of columns in original matrix
-        int res[][] = new int[m][n]; // transposed matrix has dimensions m x n
-        for (int i = 0; i < n; i++) { // iterate over each row
-            for (int j = 0; j < m; j++) { // iterate over each column
-                res[j][i] = matrix[i][j]; // element at (i,j) goes to (j, i)
+        // Get the number of rows in the original matrix
+        int n = matrix.length;
+        // Get the number of columns in the original matrix
+        int m = matrix[0].length;
+        // Create a result matrix with swapped dimensions
+        // Original: n x m
+        // Transposed: m x n
+        int res[][] = new int[m][n];
+        // Traverse every element of the original matrix
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                // Swap row and column positions
+                // Original matrix[i][j] becomes res[j][i]
+                res[j][i] = matrix[i][j];
             }
         }
-        return res; // return the transposed matrix
+        // Return the transposed matrix
+        return res;
     }
 }
 
