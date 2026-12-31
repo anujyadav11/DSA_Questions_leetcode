@@ -5,88 +5,76 @@
     then perform normal binary search on the ascending side and reverse binary search on the descending side.” */
 
 class Solution {
-    // Find the peak element in the mountain array
+    // Finds the peak index of the mountain array.
+    // The left side is increasing and the right side is decreasing.
     public int peakIndexInMountainArray(MountainArray mountainArr) {
         int n = mountainArr.length();
-        int left = 0;
-        int right = n - 1;
-        // Binary search for peak
-        while (left < right) {
-            int mid = left + (right - left) / 2;
-            // We are on the increasing slope
+        int l = 0;
+        int r = n - 1;
+        // Binary search to find the peak.
+        while (l < r) {
+            int mid = l + (r - l) / 2;
+            // If the next element is greater,
+            // the peak must be on the right side.
             if (mountainArr.get(mid) < mountainArr.get(mid + 1)) {
-                left = mid + 1;
-            }
-            // We are on the decreasing slope or at peak
-            else {
-                right = mid;
+                l = mid + 1;
+            } else {
+                // Otherwise, the peak is at mid or on the left.
+                r = mid;
             }
         }
-        return left;
+        return l;
     }
-    // Standard binary search on ascending sorted part
-    public int binarySearch(
-            MountainArray mountainArr,
-            int left,
-            int right,
-            int target) {
-        while (left <= right) {
-            int mid = left + (right - left) / 2;
+    // Binary search on the increasing portion of the mountain.
+    public int binarySearch(MountainArray mountainArr,int l, int r, int target) {
+        int mid;
+        while (l <= r) {
+            mid = l + (r - l) / 2;
+            // Target found.
             if (mountainArr.get(mid) == target) {
                 return mid;
-            }
-            else if (mountainArr.get(mid) > target) {
-                right = mid - 1;
-            }
-            else {
-                left = mid + 1;
+            // Current value is greater, search left.
+            } else if (mountainArr.get(mid) > target) {
+                r = mid - 1;
+            // Current value is smaller, search right.
+            } else {
+                l = mid + 1;
             }
         }
         return -1;
     }
-    // Binary search on descending sorted part
-    public int reverseBinarySearch(
-            MountainArray mountainArr,
-            int left,
-            int right,
-            int target) {
-        while (left <= right) {
-            int mid = left + (right - left) / 2;
+    // Binary search on the decreasing portion of the mountain.
+    public int reverseBinarySearch(MountainArray mountainArr,int l, int r, int target) {
+        int mid;
+        while (l <= r) {
+            mid = l + (r - l) / 2;
+            // Target found.
             if (mountainArr.get(mid) == target) {
                 return mid;
-            }
-            /*
-            Array is descending:
-            larger values are on the left
-            */
-            else if (mountainArr.get(mid) > target) {
-                left = mid + 1;
-            }
-            else {
-                right = mid - 1;
+            // In a decreasing array, smaller values are on the right.
+            } else if (mountainArr.get(mid) > target) {
+                l = mid + 1;
+            // Larger values are on the left.
+            } else {
+                r = mid - 1;
             }
         }
         return -1;
     }
     public int findInMountainArray(int target, MountainArray mountainArr) {
         int n = mountainArr.length();
-        // Step 1: Find peak
+        // Step 1: Find the peak index.
         int peakIndex = peakIndexInMountainArray(mountainArr);
-        // Step 2: Search in increasing part
-        int index = binarySearch(
-                mountainArr,
-                0,
-                peakIndex,
-                target);
-        // Step 3: Search in decreasing part if needed
-        if (index == -1) {
+        // Step 2: Search the increasing portion first.
+        int idx = binarySearch(mountainArr, 0, peakIndex, target);
+        // Step 3: If not found, search the decreasing portion.
+        if (idx == -1) {
             return reverseBinarySearch(
-                    mountainArr,
-                    peakIndex,
-                    n - 1,
-                    target);
+                mountainArr, peakIndex, n - 1, target
+            );
         }
-        return index;
+        // Return the first occurrence found.
+        return idx;
     }
 }
 
